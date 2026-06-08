@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>სკოლის ბანკეტი · 24 ივნისი 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Cormorant+Upright:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --parchment:#fdf6ec;
+  --parchment-dark:#f5e8d0;
+  --ink:#2a1f0e;
+  --ink-soft:#5c4a30;
+  --gold:#b8943f;
+  --gold-light:#d4b06a;
+  --gold-pale:#efe0b8;
+  --rose:#c97a7a;
+  --rose-pale:#f0d8d8;
+  --sage:#8a9e7e;
+  --cream:#fffdf8;
+  --veil:rgba(253,246,236,0.88);
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--parchment);
+  color:var(--ink);
+  font-family:'EB Garamond',Georgia,serif;
+  font-size:17px;
+  line-height:1.7;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── PETAL CANVAS ── */
+#petals{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+
+/* ── PAGE ── */
+.page{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:0 0 80px}
+
+/* ── TOP ORNAMENT ── */
+.top-ornament{
+  text-align:center;
+  padding:48px 24px 0;
+  color:var(--gold);
+  font-size:1.4rem;
+  letter-spacing:0.3em;
+  opacity:0;
+  animation:fadeUp 1s ease 0.2s forwards;
+}
+
+/* ── HERO ── */
+.hero{
+  padding:20px 32px 0;
+  text-align:center;
+  opacity:0;
+  animation:fadeUp 1s ease 0.5s forwards;
+}
+
+.school-emblem{
+  display:flex;justify-content:center;align-items:center;gap:12px;
+  margin-bottom:20px;
+}
+
+.emblem-line{height:1px;width:60px;background:linear-gradient(90deg,transparent,var(--gold))}
+.emblem-line.right{background:linear-gradient(90deg,var(--gold),transparent)}
+.emblem-dot{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+
+.dear{
+  font-family:'EB Garamond',serif;
+  font-style:italic;
+  font-size:1.1rem;
+  color:var(--ink-soft);
+  letter-spacing:0.06em;
+  margin-bottom:12px;
+}
+
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-weight:400;
+  font-size:clamp(2rem,6vw,3rem);
+  line-height:1.2;
+  color:var(--ink);
+  letter-spacing:0.01em;
+  margin-bottom:8px;
+}
+
+.hero h1 em{
+  font-style:italic;
+  color:var(--gold);
+}
+
+.hero-date{
+  font-family:'Cormorant Upright',serif;
+  font-size:0.95rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  margin:16px 0;
+}
+
+/* ── BOTANICAL DIVIDER ── */
+.botanical-divider{
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  margin:28px 0;
+  color:var(--gold);
+  opacity:0.7;
+}
+.botanical-divider svg{flex-shrink:0}
+.botanical-divider .line{flex:1;height:1px;background:var(--gold-pale)}
+
+/* ── HERO LETTER ── */
+.letter-card{
+  margin:0 24px;
+  background:var(--cream);
+  border:1px solid var(--gold-pale);
+  border-radius:2px;
+  padding:36px 40px;
+  position:relative;
+  opacity:0;
+  animation:fadeUp 1s ease 0.8s forwards;
+}
+
+.letter-card::before{
+  content:'';
+  position:absolute;inset:6px;
+  border:1px solid var(--gold-pale);
+  opacity:0.5;
+  pointer-events:none;
+}
+
+.letter-body{
+  font-family:'EB Garamond',serif;
+  font-size:1.05rem;
+  color:var(--ink-soft);
+  line-height:1.9;
+  text-align:center;
+  font-style:italic;
+}
+
+.letter-signature{
+  margin-top:24px;
+  text-align:right;
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:1.2rem;
+  color:var(--gold);
+}
+
+/* ── CTA ── */
+.cta-wrap{
+  text-align:center;
+  margin:36px 24px 0;
+  opacity:0;
+  animation:fadeUp 1s ease 1.1s forwards;
+}
+
+.cta-btn{
+  display:inline-block;
+  padding:14px 40px;
+  background:transparent;
+  border:1.5px solid var(--gold);
+  color:var(--gold);
+  font-family:'Cormorant Upright',serif;
+  font-size:0.95rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  text-decoration:none;
+  cursor:pointer;
+  transition:all 0.4s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+.cta-btn::before{
+  content:'';
+  position:absolute;inset:0;
+  background:var(--gold);
+  transform:translateX(-101%);
+  transition:transform 0.4s ease;
+  z-index:-1;
+}
+
+.cta-btn:hover{color:var(--parchment)}
+.cta-btn:hover::before{transform:translateX(0)}
+
+/* ── COUNTDOWN ── */
+.countdown-section{
+  padding:56px 24px 0;
+  text-align:center;
+  opacity:0;
+  animation:fadeUp 1s ease 1.2s forwards;
+}
+
+.section-label{
+  font-family:'Cormorant Upright',serif;
+  font-size:0.8rem;
+  letter-spacing:0.25em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:24px;
+}
+
+.countdown-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+  border:1px solid var(--gold-pale);
+  background:var(--cream);
+}
+
+.cd-unit{
+  padding:24px 8px;
+  display:flex;flex-direction:column;align-items:center;
+  border-right:1px solid var(--gold-pale);
+}
+.cd-unit:last-child{border-right:none}
+
+.cd-num{
+  font-family:'Playfair Display',serif;
+  font-size:2.6rem;
+  font-weight:400;
+  line-height:1;
+  color:var(--ink);
+}
+
+.cd-lbl{
+  font-family:'Cormorant Upright',serif;
+  font-size:0.72rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  margin-top:8px;
+}
+
+/* ── SCHEDULE ── */
+.schedule-section{
+  padding:60px 24px 0;
+  opacity:0;
+  animation:fadeUp 1s ease 1.4s forwards;
+}
+
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;
+  font-weight:400;
+  font-style:italic;
+  color:var(--ink);
+  text-align:center;
+  margin-bottom:8px;
+}
+
+.schedule-items{display:flex;flex-direction:column;gap:0;margin-top:32px}
+
+.schedule-item{
+  display:grid;
+  grid-template-columns:80px 1fr;
+  gap:0;
+  border:1px solid var(--gold-pale);
+  border-bottom:none;
+  background:var(--cream);
+}
+.schedule-item:last-child{border-bottom:1px solid var(--gold-pale)}
+
+.si-time{
+  padding:28px 20px;
+  border-right:1px solid var(--gold-pale);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--parchment-dark);
+}
+
+.si-hour{
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;
+  font-weight:400;
+  color:var(--gold);
+  line-height:1;
+}
+
+.si-ampm{
+  font-size:0.7rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  margin-top:2px;
+}
+
+.si-body{padding:24px 28px}
+
+.si-type{
+  font-family:'Cormorant Upright',serif;
+  font-size:0.72rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--rose);
+  margin-bottom:6px;
+}
+
+.si-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.15rem;
+  font-weight:400;
+  color:var(--ink);
+  line-height:1.3;
+  margin-bottom:6px;
+}
+
+.si-addr{
+  font-family:'EB Garamond',serif;
+  font-size:0.9rem;
+  color:var(--ink-soft);
+  font-style:italic;
+}
+
+/* ── MAP HINT ── */
+.map-note{
+  text-align:center;
+  margin-top:16px;
+  font-family:'EB Garamond',serif;
+  font-style:italic;
+  font-size:0.88rem;
+  color:var(--ink-soft);
+}
+
+/* ── RSVP ── */
+.rsvp-section{
+  padding:60px 24px 0;
+  opacity:0;
+  animation:fadeUp 1s ease 1.6s forwards;
+}
+
+.rsvp-card{
+  background:var(--cream);
+  border:1px solid var(--gold-pale);
+  padding:40px 36px;
+  text-align:center;
+  position:relative;
+}
+.rsvp-card::before{
+  content:'';position:absolute;inset:6px;
+  border:1px solid var(--gold-pale);opacity:0.4;pointer-events:none;
+}
+
+.rsvp-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;
+  font-weight:400;
+  font-style:italic;
+  color:var(--ink);
+  margin-bottom:8px;
+}
+
+.rsvp-sub{
+  font-family:'EB Garamond',serif;
+  font-size:0.95rem;
+  font-style:italic;
+  color:var(--ink-soft);
+  margin-bottom:28px;
+}
+
+.rsvp-btns{display:flex;justify-content:center;gap:16px;margin-bottom:24px}
+
+.rsvp-opt{
+  padding:11px 32px;
+  border:1.5px solid var(--gold-pale);
+  background:transparent;
+  font-family:'Cormorant Upright',serif;
+  font-size:0.9rem;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  cursor:pointer;
+  transition:all 0.35s ease;
+}
+
+.rsvp-opt:hover,.rsvp-opt.active{
+  border-color:var(--gold);
+  color:var(--gold);
+  background:var(--gold-pale);
+}
+
+.rsvp-submit{
+  width:100%;
+  padding:14px;
+  border:1.5px solid var(--gold);
+  background:transparent;
+  font-family:'Cormorant Upright',serif;
+  font-size:0.92rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--gold);
+  cursor:pointer;
+  transition:all 0.35s ease;
+  position:relative;overflow:hidden;
+}
+.rsvp-submit::before{
+  content:'';position:absolute;inset:0;
+  background:var(--gold);transform:translateX(-101%);
+  transition:transform 0.35s ease;z-index:-1;
+}
+.rsvp-submit:hover{color:var(--parchment)}
+.rsvp-submit:hover::before{transform:translateX(0)}
+
+.rsvp-success{
+  display:none;
+  margin-top:20px;
+  font-family:'EB Garamond',serif;
+  font-style:italic;
+  font-size:1.05rem;
+  color:var(--gold);
+  letter-spacing:0.04em;
+}
+
+/* ── FOOTER ── */
+.footer{
+  padding:56px 24px 0;
+  text-align:center;
+}
+
+.footer-ornament{
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  margin-bottom:20px;
+  color:var(--gold-pale);
+}
+.footer-ornament .fl{flex:1;height:1px;background:var(--gold-pale)}
+
+.footer-text{
+  font-family:'EB Garamond',serif;
+  font-style:italic;
+  font-size:0.92rem;
+  color:var(--ink-soft);
+  letter-spacing:0.04em;
+}
+
+.footer-made{
+  margin-top:12px;
+  font-family:'Cormorant Upright',serif;
+  font-size:0.75rem;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:var(--gold);
+  opacity:0.6;
+}
+
+/* ── MODE TOGGLE ── */
+.mode-toggle{
+  position:fixed;top:20px;right:20px;
+  z-index:100;
+  width:42px;height:42px;
+  border:1px solid var(--gold-pale);
+  background:var(--veil);
+  backdrop-filter:blur(8px);
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;
+  transition:all 0.3s ease;
+  color:var(--gold);
+}
+.mode-toggle:hover{border-color:var(--gold)}
+
+/* ── NIGHT MODE ── */
+body.night{
+  --parchment:#0e0b07;
+  --parchment-dark:#13100a;
+  --ink:#f0e6d0;
+  --ink-soft:#b8a07e;
+  --cream:#160f09;
+  --gold:#d4a84b;
+  --gold-light:#e8c270;
+  --gold-pale:#3a2e1a;
+  --rose:#d49090;
+  --veil:rgba(14,11,7,0.88);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes petalFall{
+  0%{transform:translateX(0) rotate(0deg);opacity:0.9}
+  100%{transform:translateX(60px) rotate(540deg);opacity:0}
+}
+
+/* ── SCROLL ARROW ── */
+.scroll-arrow{
+  text-align:center;
+  margin-top:28px;
+  color:var(--gold-light);
+  font-size:1.3rem;
+  opacity:0.7;
+  animation:bobDown 2.2s ease-in-out infinite;
+}
+@keyframes bobDown{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+@media(max-width:480px){
+  .letter-card{padding:24px 20px;margin:0 16px}
+  .si-body{padding:18px 20px}
+  .rsvp-card{padding:28px 20px}
+  .hero h1{font-size:1.75rem}
+}
+</style>
+</head>
+<body>
+
+<!-- FALLING PETALS -->
+<canvas id="petals"></canvas>
+
+<!-- MODE TOGGLE -->
+<button class="mode-toggle" onclick="toggleNight()" id="modeBtn" title="Toggle night mode">☀</button>
+
+<!-- PAGE -->
+<div class="page">
+
+  <!-- TOP ORNAMENT -->
+  <div class="top-ornament">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="school-emblem">
+      <div class="emblem-line"></div>
+      <div class="emblem-dot"></div>
+      <div class="emblem-line right"></div>
+    </div>
+    <h1>12ა კლასის<br/><em>ბანკეტი</em></h1>
+    <p class="hero-date">24 ივნისი &nbsp;·&nbsp; 2026 &nbsp;·&nbsp; 18:00 &nbsp;·&nbsp; Event Palace</p>
+    <div class="scroll-arrow">↓</div>
+  </section>
+
+  <!-- BOTANICAL DIVIDER -->
+  <div class="botanical-divider" style="margin:32px 24px 0">
+    <div class="line"></div>
+    <svg width="40" height="20" viewBox="0 0 40 20" fill="none">
+      <path d="M20 10 Q16 4 10 5 Q4 6 4 12 Q4 16 8 17 Q12 18 15 14 Q17 12 20 10Z" fill="#d4b06a" opacity="0.5"/>
+      <path d="M20 10 Q24 4 30 5 Q36 6 36 12 Q36 16 32 17 Q28 18 25 14 Q23 12 20 10Z" fill="#d4b06a" opacity="0.5"/>
+      <circle cx="20" cy="10" r="2.5" fill="#b8943f"/>
+    </svg>
+    <div class="line"></div>
+  </div>
+
+  <!-- LETTER -->
+  <div class="letter-card">
+    <p class="letter-body">
+      დიდი სიყვარულითა და პატივისცემით,<br/>
+      გეპატიჟებით 12<sup>ა</sup> კლასის<br/>
+      გამოსაშვებ ბანკეტზე.<br/><br/>
+      თქვენი მობრძანება ჩვენთვის<br/>
+      უდიდესი სიხარული იქნება! ❤️
+    </p>
+    <div class="letter-signature">— 12ა კლასი</div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-wrap">
+    <a href="#rsvp" class="cta-btn">დაადასტურეთ დასწრება</a>
+  </div>
+
+  <!-- COUNTDOWN -->
+  <section class="countdown-section">
+    <div class="section-label">დარჩენილია</div>
+    <div class="countdown-grid">
+      <div class="cd-unit">
+        <span class="cd-num" id="cd-days">00</span>
+        <span class="cd-lbl">დღე</span>
+      </div>
+      <div class="cd-unit">
+        <span class="cd-num" id="cd-hours">00</span>
+        <span class="cd-lbl">საათი</span>
+      </div>
+      <div class="cd-unit">
+        <span class="cd-num" id="cd-mins">00</span>
+        <span class="cd-lbl">წუთი</span>
+      </div>
+      <div class="cd-unit">
+        <span class="cd-num" id="cd-secs">00</span>
+        <span class="cd-lbl">წამი</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section class="schedule-section">
+    <div class="section-label">პროგრამა</div>
+    <h2 class="section-title">დღის განრიგი</h2>
+
+    <div class="schedule-items">
+      <div class="schedule-item">
+        <div class="si-time">
+          <div class="si-hour">18:00</div>
+          <div class="si-ampm">სთ</div>
+        </div>
+        <div class="si-body">
+          <div class="si-type">სკოლის ბანკეტი</div>
+          <div class="si-name">Event Palace</div>
+          <div class="si-addr">გეპატიჟებით 18:00 საათიდან</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="map-note">ლოკაციების სანახავად დააჭირეთ მისამართს</p>
+  </section>
+
+  <!-- RSVP -->
+  <section class="rsvp-section" id="rsvp">
+    <div class="section-label">რეგისტრაცია</div>
+    <div class="rsvp-card">
+      <h3 class="rsvp-title">დაადასტურეთ დასწრება</h3>
+      <p class="rsvp-sub">გთხოვთ 15 ივნისამდე გვაცნობოთ</p>
+      <div class="rsvp-btns">
+        <button class="rsvp-opt" id="opt-yes" onclick="selectOpt('yes')">დიახ, ვიქნები</button>
+        <button class="rsvp-opt" id="opt-no"  onclick="selectOpt('no')">ვერ ვივნები</button>
+      </div>
+      <button class="rsvp-submit" onclick="submitRSVP()">გაგზავნა</button>
+      <div class="rsvp-success" id="rsvp-success">✦ &nbsp; თქვენი პასუხი მიღებულია &nbsp; ✦</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-ornament">
+      <div class="fl"></div>
+      <svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 2 L11.5 7.5 H17 L12.5 11 L14 16.5 L10 13 L6 16.5 L7.5 11 L3 7.5 H8.5 Z" fill="#d4b06a" opacity="0.4"/></svg>
+      <div class="fl"></div>
+    </div>
+    <p class="footer-text">სკოლის ბანკეტი · 24 ივნისი, 2026</p>
+    <p class="footer-made">Created with love</p>
+  </footer>
+</div>
+
+<script>
+// ── NIGHT TOGGLE
+let isNight = false;
+function toggleNight(){
+  isNight = !isNight;
+  document.body.classList.toggle('night', isNight);
+  document.getElementById('modeBtn').textContent = isNight ? '☽' : '☀';
+  spawnColor = isNight ? ['#3a2010','#2a1508','#4a2015'] : ['#f5c6c6','#f0d0c0','#f7e8d8','#eedfd8'];
+}
+
+// ── COUNTDOWN
+const target = new Date('2026-06-24T18:00:00').getTime();
+function tick(){
+  const diff = target - Date.now();
+  if(diff<=0){['cd-days','cd-hours','cd-mins','cd-secs'].forEach(id=>document.getElementById(id).textContent='00');return}
+  const pad = n => String(Math.floor(n)).padStart(2,'0');
+  document.getElementById('cd-days').textContent  = pad(diff/86400000);
+  document.getElementById('cd-hours').textContent = pad((diff%86400000)/3600000);
+  document.getElementById('cd-mins').textContent  = pad((diff%3600000)/60000);
+  document.getElementById('cd-secs').textContent  = pad((diff%60000)/1000);
+}
+tick(); setInterval(tick,1000);
+
+// ── RSVP
+let chosen = null;
+function selectOpt(v){
+  chosen = v;
+  document.getElementById('opt-yes').classList.toggle('active', v==='yes');
+  document.getElementById('opt-no').classList.toggle('active',  v==='no');
+}
+function submitRSVP(){
+  if(!chosen) return;
+  document.getElementById('rsvp-success').style.display='block';
+}
+
+// ── PETAL PARTICLES
+const canvas = document.getElementById('petals');
+const ctx = canvas.getContext('2d');
+let W,H,particles=[];
+let spawnColor = ['#f5c6c6','#f0d0c0','#f7e8d8','#eedfd8'];
+
+function resize(){
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize',resize);
+
+function Petal(){
+  this.x = Math.random()*W;
+  this.y = -20;
+  this.size = 6 + Math.random()*8;
+  this.speedY = 0.6 + Math.random()*0.8;
+  this.speedX = (Math.random()-0.5)*0.6;
+  this.rotation = Math.random()*Math.PI*2;
+  this.rotSpeed = (Math.random()-0.5)*0.04;
+  this.color = spawnColor[Math.floor(Math.random()*spawnColor.length)];
+  this.opacity = 0.5 + Math.random()*0.4;
+  this.wobble = Math.random()*Math.PI*2;
+}
+
+Petal.prototype.update = function(){
+  this.wobble += 0.03;
+  this.x += this.speedX + Math.sin(this.wobble)*0.4;
+  this.y += this.speedY;
+  this.rotation += this.rotSpeed;
+};
+
+Petal.prototype.draw = function(){
+  ctx.save();
+  ctx.globalAlpha = this.opacity;
+  ctx.translate(this.x,this.y);
+  ctx.rotate(this.rotation);
+  ctx.fillStyle = this.color;
+  ctx.beginPath();
+  ctx.ellipse(0,0,this.size*0.5,this.size,0,0,Math.PI*2);
+  ctx.fill();
+  ctx.restore();
+};
+
+let lastSpawn = 0;
+function loop(ts){
+  ctx.clearRect(0,0,W,H);
+  if(ts - lastSpawn > 240){
+    lastSpawn = ts;
+    if(particles.length < 55) particles.push(new Petal());
+  }
+  particles = particles.filter(p=>{
+    p.update(); p.draw();
+    return p.y < H + 30;
+  });
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
